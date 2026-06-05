@@ -10,7 +10,7 @@ import {
 
 const router = express.Router();
 
-router.get("/summary", verifyToken, getSalesSummary);  // harus di atas /:id
+router.get("/summary", verifyToken, getSalesSummary); 
 router.get("/", verifyToken, getSales);
 router.get("/:id", verifyToken, getSaleById);
 router.post("/", verifyToken, createSale);

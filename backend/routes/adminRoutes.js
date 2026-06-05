@@ -16,11 +16,12 @@ const router = express.Router();
 const isAdmin = [verifyToken, roleMiddleware("admin", "super_admin")];
 const isSuperAdmin = [verifyToken, roleMiddleware("super_admin")];
 
+
 // ── Admin & SuperAdmin ──────────────────────────
 router.get("/stats", isAdmin, getPlatformStats);
 router.get("/users", isAdmin, getAllUsers);
 router.get("/users/:id", isAdmin, getUserDetail);
-router.get("/transactions", isAdmin, getAllTransactions);
+router.get("/transactions", verifyToken, isAdmin, roleMiddleware(["admin","super_admin"]), getAllTransactions);
 
 // ── SuperAdmin only ─────────────────────────────
 router.patch("/users/:id/role", isSuperAdmin, updateUserRole);

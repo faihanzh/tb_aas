@@ -63,7 +63,7 @@ export default function Home() {
         .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 500; letter-spacing: 0.05em; }
         .stat-divider { width: 1px; background: var(--border); align-self: stretch; }
 
-        .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--warm-gray); padding: 14px 0; }
+        .marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--warm-gray); padding: 14px 0; margin-top: -42px; }
         .marquee-track { display: flex; gap: 48px; animation: marquee 20s linear infinite; white-space: nowrap; }
         .marquee-item { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .marquee-dot { color: var(--gold); font-size: 18px; }
@@ -158,7 +158,6 @@ export default function Home() {
       </nav>
 
       <section className="hero">
-        <div className="hero-eyebrow">Platform UMKM Indonesia</div>
         <h1 className="hero-title">
           Catat, pantau, dan<br />kembangkan <em>bisnismu</em>
         </h1>
