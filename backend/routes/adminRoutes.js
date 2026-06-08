@@ -8,6 +8,7 @@ import {
   updateUserRole,
   deleteUser,
   getAllTransactions,
+  getAllProducts
 } from "../controllers/adminController.js";
 
 const router = express.Router();
@@ -21,7 +22,9 @@ const isSuperAdmin = [verifyToken, roleMiddleware("super_admin")];
 router.get("/stats", isAdmin, getPlatformStats);
 router.get("/users", isAdmin, getAllUsers);
 router.get("/users/:id", isAdmin, getUserDetail);
-router.get("/transactions", verifyToken, isAdmin, roleMiddleware(["admin","super_admin"]), getAllTransactions);
+router.get("/transactions", verifyToken, isAdmin, roleMiddleware("admin","super_admin"), getAllTransactions);
+// router.get("/transactions", verifyToken, isAdmin, roleMiddleware(["admin","super_admin"]), getAllTransactions);
+router.get("/products",     isAdmin,      getAllProducts);
 
 // ── SuperAdmin only ─────────────────────────────
 router.patch("/users/:id/role", isSuperAdmin, updateUserRole);

@@ -86,7 +86,7 @@ export default function SuperAdminProducts() {
   const fetchProducts = useCallback(async () => {
     const token = getToken();
     if (!token) return;
-    
+
     setLoading(true);
     setError("");
     try {
@@ -95,11 +95,11 @@ export default function SuperAdminProducts() {
       const res = await fetch(`${API}/admin/products?${params}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      
+
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
-      
+
       const data = await res.json();
       if (data.success) {
         setProducts(data.data || []);
@@ -230,6 +230,7 @@ export default function SuperAdminProducts() {
       {/* Main Content */}
       <div style={{ marginLeft: sidebarOpen ? 260 : 70, flex: 1, transition: "margin-left 0.3s" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 28px 80px" }}>
+
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 0 18px", borderBottom: "1px solid rgba(255,255,255,0.06)", marginBottom: 30 }}>
             <div>
@@ -295,7 +296,7 @@ export default function SuperAdminProducts() {
             />
           </div>
 
-          {/* Error Display */}
+          {/* Error */}
           {error && (
             <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "12px 20px", borderRadius: 8, marginBottom: 20 }}>
               {error}
@@ -315,23 +316,42 @@ export default function SuperAdminProducts() {
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
-              {filteredProducts.map(product => (
+              {products.map(product => (
                 <div key={product.id} style={{ background: "#111", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, overflow: "hidden" }}>
                   <div style={{ padding: 16 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
                       <h3 style={{ fontSize: 16, fontWeight: 600, color: "#f0f0f0", margin: 0 }}>{product.name}</h3>
-                      <span style={{ background: product.stock > 0 ? "rgba(52,211,153,0.1)" : "rgba(239,68,68,0.1)", color: product.stock > 0 ? "#34d399" : "#ef4444", padding: "4px 8px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>
+                      <span style={{
+                        background: product.stock > 0 ? "rgba(52,211,153,0.1)" : "rgba(239,68,68,0.1)",
+                        color: product.stock > 0 ? "#34d399" : "#ef4444",
+                        padding: "4px 8px",
+                        borderRadius: 4,
+                        fontSize: 10,
+                        fontWeight: 600
+                      }}>
                         {product.stock > 0 ? `Stok: ${product.stock}` : "Habis"}
                       </span>
                     </div>
-                    
-                    <p style={{ fontSize: 20, fontWeight: 700, color: "#fbbf24", margin: "8px 0" }}>{fmt(product.price)}</p>
-                    
+
+                    <div style={{ display: "flex", gap: 12, margin: "8px 0" }}>
+                      <div>
+                        <p style={{ fontSize: 10, color: "#666", marginBottom: 2 }}>Harga Jual</p>
+                        <p style={{ fontSize: 16, fontWeight: 700, color: "#fbbf24" }}>{fmt(product.selling_price)}</p>
+                      </div>
+                      <div>
+                        <p style={{ fontSize: 10, color: "#666", marginBottom: 2 }}>Harga Modal</p>
+                        <p style={{ fontSize: 16, fontWeight: 700, color: "#888" }}>{fmt(product.capital_price)}</p>
+                      </div>
+                    </div>
+
                     <div style={{ margin: "12px 0", padding: "8px 0", borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                       <p style={{ fontSize: 11, color: "#666", marginBottom: 4 }}>
-                        👤 Owner: <span style={{ color: "#888" }}>{product.user?.username || "Unknown"}</span>
+                        👤 Owner: <span style={{ color: "#888" }}>{product.owner_username || "Unknown"}</span>
                       </p>
                       <p style={{ fontSize: 11, color: "#666" }}>
+                        📧 Email: <span style={{ color: "#888" }}>{product.owner_email || "-"}</span>
+                      </p>
+                      <p style={{ fontSize: 11, color: "#666", marginTop: 4 }}>
                         📅 Created: {fmtDate(product.created_at)}
                       </p>
                     </div>
@@ -341,7 +361,7 @@ export default function SuperAdminProducts() {
             </div>
           )}
 
-          {!loading && filteredProducts.length === 0 && !error && (
+          {!loading && products.length === 0 && !error && (
             <div style={{ textAlign: "center", padding: 60, color: "#666" }}>
               No products found
             </div>

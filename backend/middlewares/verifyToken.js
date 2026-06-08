@@ -17,6 +17,6 @@ export const verifyToken = (req, res, next) => {
       message: error.name === "TokenExpiredError"
         ? "Sesi habis, silakan login kembali"
         : "Token invalid",
-    });
+    }); 
   }
 };
